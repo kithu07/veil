@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Observation": {
+      "enum": [
+        "direct_observation",
+        "tool_output",
+        "model_interpretation",
+        "inference",
+        "externally_verified"
+      ],
+      "title": "Observation",
+      "type": "string"
+    },
+    "SourceType": {
+      "enum": [
+        "search_result",
+        "web_page",
+        "document",
+        "database",
+        "api_response",
+        "tool_result",
+        "mcp_response",
+        "agent_output"
+      ],
+      "title": "SourceType",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "execution_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Execution Id"
+    },
+    "agent_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Agent Id"
+    },
+    "user_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "User Id"
+    },
+    "source_type": {
+      "$ref": "#/$defs/SourceType"
+    },
+    "source_id": {
+      "title": "Source Id",
+      "type": "string"
+    },
+    "source_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Url"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Title"
+    },
+    "retrieved_at": {
+      "title": "Retrieved At",
+      "type": "string"
+    },
+    "content_hash": {
+      "title": "Content Hash",
+      "type": "string"
+    },
+    "content_length": {
+      "default": 0,
+      "title": "Content Length",
+      "type": "integer"
+    },
+    "excerpt": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Excerpt"
+    },
+    "excerpt_truncated": {
+      "default": false,
+      "title": "Excerpt Truncated",
+      "type": "boolean"
+    },
+    "completeness": {
+      "default": "full",
+      "title": "Completeness",
+      "type": "string"
+    },
+    "observation": {
+      "$ref": "#/$defs/Observation",
+      "default": "tool_output"
+    },
+    "captured_by": {
+      "default": "runtime",
+      "title": "Captured By",
+      "type": "string"
+    },
+    "retrieval_method": {
+      "default": "",
+      "title": "Retrieval Method",
+      "type": "string"
+    },
+    "provenance": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Provenance",
+      "type": "array"
+    },
+    "metadata": {
+      "additionalProperties": true,
+      "title": "Metadata",
+      "type": "object"
+    }
+  },
+  "required": [
+    "source_type",
+    "source_id",
+    "content_hash"
+  ],
+  "title": "EvidenceItem",
+  "type": "object"
+}

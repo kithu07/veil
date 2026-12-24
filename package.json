@@ -1,0 +1,14 @@
+{
+  "name": "governance-os-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/typescript-core", "packages/react-consent-ui", "apps/dashboard"],
+  "scripts": {
+    "build": "npm run build -w @governance-os/core && npm run build -w @governance-os/react-consent-ui && npm run build -w dashboard",
+    "test": "npm test -w @governance-os/core && npm test -w @governance-os/react-consent-ui",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.0"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Assessment": {
+      "description": "Three separate questions; none of them is a probability that the claim is true.",
+      "properties": {
+        "relevance": {
+          "default": 0.0,
+          "title": "Relevance",
+          "type": "number"
+        },
+        "evidence_quality": {
+          "default": "none",
+          "title": "Evidence Quality",
+          "type": "string"
+        },
+        "method_strength": {
+          "default": "none",
+          "title": "Method Strength",
+          "type": "string"
+        }
+      },
+      "title": "Assessment",
+      "type": "object"
+    },
+    "ClaimStatus": {
+      "enum": [
+        "SUPPORTED",
+        "CONTRADICTED",
+        "PARTIALLY_SUPPORTED",
+        "INSUFFICIENT_EVIDENCE",
+        "UNVERIFIABLE",
+        "NOT_CHECKED"
+      ],
+      "title": "ClaimStatus",
+      "type": "string"
+    },
+    "Excerpt": {
+      "properties": {
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "text"
+      ],
+      "title": "Excerpt",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "claim_id": {
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "text": {
+      "title": "Text",
+      "type": "string"
+    },
+    "assessable": {
+      "default": true,
+      "title": "Assessable",
+      "type": "boolean"
+    },
+    "citations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Citations",
+      "type": "array"
+    },
+    "status": {
+      "$ref": "#/$defs/ClaimStatus",
+      "default": "NOT_CHECKED"
+    },
+    "evidence_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "supporting": {
+      "items": {
+        "$ref": "#/$defs/Excerpt"
+      },
+      "title": "Supporting",
+      "type": "array"
+    },
+    "contradicting": {
+      "items": {
+        "$ref": "#/$defs/Excerpt"
+      },
+      "title": "Contradicting",
+      "type": "array"
+    },
+    "conflict": {
+      "default": false,
+      "title": "Conflict",
+      "type": "boolean"
+    },
+    "method": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Method"
+    },
+    "verified_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Verified At"
+    },
+    "assessment": {
+      "$ref": "#/$defs/Assessment"
+    },
+    "explanation": {
+      "default": "",
+      "title": "Explanation",
+      "type": "string"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "text"
+  ],
+  "title": "Claim",
+  "type": "object"
+}

@@ -1,0 +1,32 @@
+{"now":"2026-03-04T10:30:00Z","cases":[
+ {"name":"no policy asks","policies":[],"request":{"action":"x"},"effect":"ASK"},
+ {"name":"documented example allow","policies":[{"agent":"pa","default":"deny","permissions":{"email.read":"allow","email.send":"ask","email.delete":"deny"}}],"request":{"action":"email.read","agent_id":"pa"},"effect":"ALLOW"},
+ {"name":"documented example default","policies":[{"agent":"pa","default":"deny","permissions":{"email.read":"allow"}}],"request":{"action":"files.read","agent_id":"pa"},"effect":"DENY"},
+ {"name":"policy for another agent does not apply","policies":[{"agent":"pa","default":"allow"}],"request":{"action":"x","agent_id":"other"},"effect":"ASK"},
+ {"name":"policy for another user does not apply","policies":[{"user":"ann","default":"allow"}],"request":{"action":"x","user_id":"bob"},"effect":"ASK"},
+ {"name":"user policy needs a user","policies":[{"user":"*","default":"allow"}],"request":{"action":"x"},"effect":"ASK"},
+ {"name":"deny beats a more specific allow","policies":[{"permissions":{"email.*":"deny","email.read":"allow"}}],"request":{"action":"email.read"},"effect":"DENY"},
+ {"name":"lower-level allow cannot beat org deny","policies":[{"permissions":{"x":"deny"}},{"agent":"a","permissions":{"x":"allow"}}],"request":{"action":"x","agent_id":"a"},"effect":"DENY"},
+ {"name":"org allow cannot beat agent deny","policies":[{"permissions":{"x":"allow"}},{"agent":"a","permissions":{"x":"deny"}}],"request":{"action":"x","agent_id":"a"},"effect":"DENY"},
+ {"name":"org override beats agent deny","policies":[{"rules":[{"effect":"allow","action":"x","override":true}]},{"agent":"a","permissions":{"x":"deny"}}],"request":{"action":"x","agent_id":"a"},"effect":"ALLOW"},
+ {"name":"org deny beats org override","policies":[{"rules":[{"effect":"allow","action":"x","override":true},{"effect":"deny","action":"*"}]}],"request":{"action":"x"},"effect":"DENY"},
+ {"name":"specific allow beats wildcard ask in one level","policies":[{"permissions":{"email.*":"ask","email.read":"allow"}}],"request":{"action":"email.read"},"effect":"ALLOW"},
+ {"name":"specific ask beats wildcard allow","policies":[{"permissions":{"email.*":"allow","email.send":"ask"}}],"request":{"action":"email.send"},"effect":"ASK"},
+ {"name":"session cannot widen agent ask","policies":[{"agent":"a","permissions":{"x":"ask"}},{"session":"s","permissions":{"x":"allow"}}],"request":{"action":"x","agent_id":"a","session_id":"s"},"effect":"ASK"},
+ {"name":"resource restriction denies","policies":[{"permissions":{"files.read":"allow"},"rules":[{"effect":"deny","action":"files.*","resource":"secret/*"}]}],"request":{"action":"files.read","resource":"secret/a.txt"},"effect":"DENY"},
+ {"name":"resource restriction leaves others","policies":[{"permissions":{"files.read":"allow"},"rules":[{"effect":"deny","action":"files.*","resource":"secret/*"}]}],"request":{"action":"files.read","resource":"public/a.txt"},"effect":"ALLOW"},
+ {"name":"expired rule is ignored","policies":[{"default":"deny","rules":[{"effect":"allow","action":"x","expires_at":"2026-03-04T10:30:00Z"}]}],"request":{"action":"x"},"effect":"DENY"},
+ {"name":"future rule is ignored","policies":[{"default":"deny","rules":[{"effect":"allow","action":"x","not_before":"2026-03-04T10:30:01Z"}]}],"request":{"action":"x"},"effect":"DENY"},
+ {"name":"inside time window","policies":[{"default":"deny","rules":[{"effect":"allow","action":"x","time":{"days":["wed"],"start":"09:00","end":"17:00"}}]}],"request":{"action":"x"},"effect":"ALLOW"},
+ {"name":"outside window in another timezone","policies":[{"default":"deny","rules":[{"effect":"allow","action":"x","time":{"start":"09:00","end":"15:00","timezone":"Asia/Kolkata"}}]}],"request":{"action":"x"},"effect":"DENY"},
+ {"name":"window crossing midnight uses opening day","policies":[{"default":"deny","rules":[{"effect":"allow","action":"x","time":{"days":["tue"],"start":"22:00","end":"11:00"}}]}],"request":{"action":"x"},"effect":"ALLOW"},
+ {"name":"risk threshold escalates allow","policies":[{"require_approval_at":"high","permissions":{"*":"allow"}}],"request":{"action":"files.delete"},"effect":"ASK","risk":"CRITICAL"},
+ {"name":"low risk never grants","policies":[{"default":"ask"}],"request":{"action":"web.search"},"effect":"ASK","risk":"LOW"},
+ {"name":"strictest default wins","policies":[{"default":"ask"},{"agent":"a","default":"allow"}],"request":{"action":"x","agent_id":"a"},"effect":"ASK"},
+ {"name":"regex characters are literal","policies":[{"default":"deny","permissions":{"a.b":"allow"}}],"request":{"action":"aXb"},"effect":"DENY"},
+ {"name":"actions are case-sensitive","policies":[{"default":"deny","permissions":{"Email.read":"allow"}}],"request":{"action":"email.read"},"effect":"DENY"}
+],
+"invalid":[
+ {"permissions":{"x":"maybe"}},{"default":"yes"},{"level":"agent"},{"agent":"a","rules":[{"effect":"allow","override":true}]},{"unknown":1},
+ {"rules":[{"effect":"allow","expires_at":"tomorrow"}]},{"rules":[{"effect":"allow","expires_at":"2026-01-01T00:00:00"}]},{"rules":[{"effect":"allow","time":{"timezone":"Mars/Base"}}]},{"rules":[{"effect":"allow","time":{"start":"9am"}}]}
+]}

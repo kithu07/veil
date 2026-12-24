@@ -1,0 +1,719 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ActionRecord": {
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "tool": {
+          "title": "Tool",
+          "type": "string"
+        },
+        "action": {
+          "title": "Action",
+          "type": "string"
+        },
+        "resource": {
+          "title": "Resource",
+          "type": "string"
+        },
+        "decision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Decision"
+        },
+        "outcome": {
+          "title": "Outcome",
+          "type": "string"
+        },
+        "at": {
+          "title": "At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "tool",
+        "action",
+        "resource",
+        "outcome",
+        "at"
+      ],
+      "title": "ActionRecord",
+      "type": "object"
+    },
+    "Assessment": {
+      "description": "Three separate questions; none of them is a probability that the claim is true.",
+      "properties": {
+        "relevance": {
+          "default": 0.0,
+          "title": "Relevance",
+          "type": "number"
+        },
+        "evidence_quality": {
+          "default": "none",
+          "title": "Evidence Quality",
+          "type": "string"
+        },
+        "method_strength": {
+          "default": "none",
+          "title": "Method Strength",
+          "type": "string"
+        }
+      },
+      "title": "Assessment",
+      "type": "object"
+    },
+    "CitationCheck": {
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "valid_syntax": {
+          "title": "Valid Syntax",
+          "type": "boolean"
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "retrieved_in_execution": {
+          "default": false,
+          "title": "Retrieved In Execution",
+          "type": "boolean"
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Id"
+        },
+        "network_checked": {
+          "default": false,
+          "title": "Network Checked",
+          "type": "boolean"
+        },
+        "accessible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accessible"
+        },
+        "http_status": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Http Status"
+        },
+        "redirects": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Redirects",
+          "type": "array"
+        },
+        "final_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Final Url"
+        },
+        "checked_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Checked At"
+        },
+        "content_matches_evidence": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Matches Evidence"
+        },
+        "relevance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Relevance"
+        },
+        "issue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issue"
+        }
+      },
+      "required": [
+        "url",
+        "valid_syntax"
+      ],
+      "title": "CitationCheck",
+      "type": "object"
+    },
+    "Claim": {
+      "properties": {
+        "claim_id": {
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "assessable": {
+          "default": true,
+          "title": "Assessable",
+          "type": "boolean"
+        },
+        "citations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/ClaimStatus",
+          "default": "NOT_CHECKED"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "supporting": {
+          "items": {
+            "$ref": "#/$defs/Excerpt"
+          },
+          "title": "Supporting",
+          "type": "array"
+        },
+        "contradicting": {
+          "items": {
+            "$ref": "#/$defs/Excerpt"
+          },
+          "title": "Contradicting",
+          "type": "array"
+        },
+        "conflict": {
+          "default": false,
+          "title": "Conflict",
+          "type": "boolean"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Method"
+        },
+        "verified_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verified At"
+        },
+        "assessment": {
+          "$ref": "#/$defs/Assessment"
+        },
+        "explanation": {
+          "default": "",
+          "title": "Explanation",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "ClaimStatus": {
+      "enum": [
+        "SUPPORTED",
+        "CONTRADICTED",
+        "PARTIALLY_SUPPORTED",
+        "INSUFFICIENT_EVIDENCE",
+        "UNVERIFIABLE",
+        "NOT_CHECKED"
+      ],
+      "title": "ClaimStatus",
+      "type": "string"
+    },
+    "EvidenceItem": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "execution_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Execution Id"
+        },
+        "agent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Agent Id"
+        },
+        "user_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Id"
+        },
+        "source_type": {
+          "$ref": "#/$defs/SourceType"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Url"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "retrieved_at": {
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "content_hash": {
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "content_length": {
+          "default": 0,
+          "title": "Content Length",
+          "type": "integer"
+        },
+        "excerpt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Excerpt"
+        },
+        "excerpt_truncated": {
+          "default": false,
+          "title": "Excerpt Truncated",
+          "type": "boolean"
+        },
+        "completeness": {
+          "default": "full",
+          "title": "Completeness",
+          "type": "string"
+        },
+        "observation": {
+          "$ref": "#/$defs/Observation",
+          "default": "tool_output"
+        },
+        "captured_by": {
+          "default": "runtime",
+          "title": "Captured By",
+          "type": "string"
+        },
+        "retrieval_method": {
+          "default": "",
+          "title": "Retrieval Method",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "source_type",
+        "source_id",
+        "content_hash"
+      ],
+      "title": "EvidenceItem",
+      "type": "object"
+    },
+    "Excerpt": {
+      "properties": {
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "text"
+      ],
+      "title": "Excerpt",
+      "type": "object"
+    },
+    "Observation": {
+      "enum": [
+        "direct_observation",
+        "tool_output",
+        "model_interpretation",
+        "inference",
+        "externally_verified"
+      ],
+      "title": "Observation",
+      "type": "string"
+    },
+    "ReceiptIntegrity": {
+      "properties": {
+        "algorithm": {
+          "default": "SHA-256",
+          "title": "Algorithm",
+          "type": "string"
+        },
+        "canonicalization": {
+          "default": "RFC8785",
+          "title": "Canonicalization",
+          "type": "string"
+        },
+        "receipt_hash": {
+          "default": "",
+          "title": "Receipt Hash",
+          "type": "string"
+        },
+        "signature_algorithm": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Signature Algorithm"
+        },
+        "key_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Key Id"
+        },
+        "signature": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Signature"
+        }
+      },
+      "title": "ReceiptIntegrity",
+      "type": "object"
+    },
+    "ReceiptSummary": {
+      "properties": {
+        "total_claims": {
+          "default": 0,
+          "title": "Total Claims",
+          "type": "integer"
+        },
+        "supported": {
+          "default": 0,
+          "title": "Supported",
+          "type": "integer"
+        },
+        "partially_supported": {
+          "default": 0,
+          "title": "Partially Supported",
+          "type": "integer"
+        },
+        "contradicted": {
+          "default": 0,
+          "title": "Contradicted",
+          "type": "integer"
+        },
+        "unverified": {
+          "default": 0,
+          "title": "Unverified",
+          "type": "integer"
+        }
+      },
+      "title": "ReceiptSummary",
+      "type": "object"
+    },
+    "SourceType": {
+      "enum": [
+        "search_result",
+        "web_page",
+        "document",
+        "database",
+        "api_response",
+        "tool_result",
+        "mcp_response",
+        "agent_output"
+      ],
+      "title": "SourceType",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "receipt_id": {
+      "title": "Receipt Id",
+      "type": "string"
+    },
+    "execution_id": {
+      "title": "Execution Id",
+      "type": "string"
+    },
+    "agent_id": {
+      "title": "Agent Id",
+      "type": "string"
+    },
+    "user_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "User Id"
+    },
+    "generated_at": {
+      "title": "Generated At",
+      "type": "string"
+    },
+    "execution_status": {
+      "default": "completed",
+      "title": "Execution Status",
+      "type": "string"
+    },
+    "output_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Output Hash"
+    },
+    "extraction_method": {
+      "default": "",
+      "title": "Extraction Method",
+      "type": "string"
+    },
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/Claim"
+      },
+      "title": "Claims",
+      "type": "array"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/EvidenceItem"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "citations": {
+      "items": {
+        "$ref": "#/$defs/CitationCheck"
+      },
+      "title": "Citations",
+      "type": "array"
+    },
+    "actions": {
+      "items": {
+        "$ref": "#/$defs/ActionRecord"
+      },
+      "title": "Actions",
+      "type": "array"
+    },
+    "provenance": {
+      "additionalProperties": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "title": "Provenance",
+      "type": "object"
+    },
+    "summary": {
+      "$ref": "#/$defs/ReceiptSummary"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "integrity": {
+      "$ref": "#/$defs/ReceiptIntegrity"
+    }
+  },
+  "required": [
+    "execution_id",
+    "agent_id"
+  ],
+  "title": "EvidenceReceipt",
+  "type": "object"
+}

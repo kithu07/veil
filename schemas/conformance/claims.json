@@ -1,0 +1,27 @@
+{"extraction":[
+ {"text":"India's population is approximately 1.4 billion. Renewable energy capacity has increased substantially. The country plans to achieve net-zero emissions by 2070.","claims":["India's population is approximately 1.4 billion.","Renewable energy capacity has increased substantially.","The country plans to achieve net-zero emissions by 2070."]},
+ {"text":"# Report\n\n- Solar grew by 12%.\n- Wind fell in the U.S. market.\n\nIs that good?\n\n```\ncode is not a claim here.\n```\nHere is a summary:","claims":["Solar grew by 12%.","Wind fell in the U.S. market."]},
+ {"text":"Tea exports doubled [1]. Coffee exports [stalled](https://b.test/c). Rice prices rose (https://c.test/d).\n\n[1]: https://a.test/x.","claims":["Tea exports doubled.","Coffee exports stalled.","Rice prices rose."],"citations":[["https://a.test/x"],["https://b.test/c"],["https://c.test/d"]]},
+ {"text":"Dr. Rao leads the lab. It opened in 1998. [2]\n\n[2] https://a.test/y","claims":["Dr. Rao leads the lab.","It opened in 1998."],"citations":[[],["https://a.test/y"]]},
+ {"text":"","claims":[]}
+],
+"verification":[
+ {"claim":"India's population is approximately 1.4 billion.","evidence":["India has a population of 1,428,627,663 people."],"status":"SUPPORTED"},
+ {"claim":"India's population is approximately 1.4 billion.","evidence":["India has a population of 1.2 billion people."],"status":"CONTRADICTED"},
+ {"claim":"Solar capacity increased in Kerala.","evidence":["Solar capacity decreased in Kerala."],"status":"CONTRADICTED"},
+ {"claim":"The vaccine is approved in Japan.","evidence":["The vaccine is not approved in Japan."],"status":"CONTRADICTED"},
+ {"claim":"India plans net-zero emissions by 2070.","evidence":["India plans net-zero emissions by 2070."],"status":"SUPPORTED"},
+ {"claim":"India plans net-zero emissions by 2070.","evidence":["India plans net-zero emissions by 2050."],"status":"CONTRADICTED"},
+ {"claim":"Brazil has a population of 1.4 billion.","evidence":["India has a population of 1.4 billion."],"status":"INSUFFICIENT_EVIDENCE"},
+ {"claim":"The moon is made of green cheese.","evidence":["India has a population of 1.4 billion."],"status":"INSUFFICIENT_EVIDENCE"},
+ {"claim":"The moon is made of green cheese.","evidence":[],"status":"INSUFFICIENT_EVIDENCE"},
+ {"claim":"I believe the plan is excellent for farmers.","evidence":["The plan is excellent for farmers."],"status":"UNVERIFIABLE"},
+ {"claim":"India plans net-zero emissions by 2070.","evidence":["India plans net-zero emissions by 2070.","India plans net-zero emissions by 2050."],"status":"CONTRADICTED","conflict":true},
+ {"claim":"India plans net-zero emissions by 2070.","evidence":["India plans net-zero emissions by 2070."],"completeness":"snippet","status":"PARTIALLY_SUPPORTED"},
+ {"claim":"India plans net-zero emissions by 2070.","evidence":["India plans net-zero emissions by 2070."],"captured_by":"agent","status":"INSUFFICIENT_EVIDENCE"},
+ {"claim":"Kerala pledges carbon neutral farming by 2050.","evidence":["Kerala is a state. It pledges carbon neutral farming by 2050."],"status":"PARTIALLY_SUPPORTED"},
+ {"claim":"Exports were 5.2 billion dollars in 2020.","evidence":["Exports were 4.1 billion dollars in 2015."],"status":"PARTIALLY_SUPPORTED"}
+],
+"citations":[
+ ["https://example.org/a",true,"example.org"],["http://localhost:3000/",true,"localhost"],["ftp://example.org",false,null],["https://",false,null],["not a url",false,null],["https://nodot/",false,null],["https://example.org:99999/",false,null],["javascript:alert(1)",false,null]
+]}

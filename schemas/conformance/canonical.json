@@ -1,0 +1,18 @@
+{"canonical":[
+ {"value":{"b":1.0,"a":[1e21,1e-7,0.1,123456789.125,1e20,-0.0,5e-324]},"expected":"{\"a\":[1e+21,1e-7,0.1,123456789.125,100000000000000000000,0,5e-324],\"b\":1}"},
+ {"value":{"\ud83d\ude00":1,"\ufb33":2,"é":"\u2028\u0001\n\"\\/"},"expected":"{\"é\":\"\u2028\\u0001\\n\\\"\\\\/\",\"\ud83d\ude00\":1,\"\ufb33\":2}"},
+ {"value":[null,true,false,"",{},[]],"expected":"[null,true,false,\"\",{},[]]"}
+],
+"resources":[
+ ["a/../b","b"],["/a//b/./c/","/a/b/c/"],["file:///x/../../y","file:///y"],["https://h/a/../b?q=../z","https://h/b?q=../z"],
+ ["../../x","../../x"],["../a/../..","../.."],["public/../secret/key","secret/key"],["mailto:a@b.c","mailto:a@b.c"],["unspecified","unspecified"],["/","/"],["./a","a"]
+],
+"redaction":[
+ ["password=hunter2 ok","password=[REDACTED] ok"],
+ ["Authorization: Bearer abcdefghijklmnop","Authorization: [REDACTED]"],
+ ["key sk-abcdefghijklmnop1234 end","key [REDACTED] end"],
+ ["https://x.test/a?token=abc123&b=1","https://x.test/a?token=[REDACTED]&b=1"],
+ ["card 4111 1111 1111 1111.","card [REDACTED]."],
+ ["the author wrote 12 books","the author wrote 12 books"],
+ ["AKIAABCDEFGHIJKLMNOP","[REDACTED]"]
+]}
