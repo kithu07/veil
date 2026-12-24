@@ -1,0 +1,51 @@
+/* A permit with a tear-off stub: the request on the body, the answer on the stub. Override any --gos-* property. */
+.gos-root, .gos-grant {
+  --_ink: var(--gos-ink, light-dark(#172033, #e6eaf3)); --_muted: var(--gos-muted, light-dark(#566078, #a0abc2));
+  --_paper: var(--gos-paper, light-dark(#ffffff, #1a2132)); --_stub: var(--gos-stub, light-dark(#eef1fa, #212a40));
+  --_line: var(--gos-line, light-dark(#ccd3e3, #3a4560)); --_accent: var(--gos-accent, light-dark(#3a3fb0, #a9b1ff));
+  --_on-accent: var(--gos-on-accent, light-dark(#ffffff, #14182b)); --_danger: var(--gos-danger, light-dark(#ab1f35, #ff9aa6));
+  --_warn: var(--gos-warn, light-dark(#8a5200, #f2bd66)); --_radius: var(--gos-radius, 10px); --_notch: 9px;
+  color-scheme: var(--gos-color-scheme, light dark); color: var(--_ink); font: inherit; line-height: 1.5; box-sizing: border-box;
+}
+.gos-root *, .gos-grant * { box-sizing: border-box; }
+.gos-root { container-type: inline-size; display: flex; flex-wrap: wrap; max-width: 56rem; filter: drop-shadow(0 0 .6px var(--_line)) drop-shadow(0 1px 1px var(--_line)); }
+.gos-body, .gos-stub { padding: 1.25rem 1.5rem; min-width: 0; }
+.gos-body { flex: 1 1 24rem; background: var(--_paper); border-radius: var(--_radius); }
+.gos-stub { flex: 1 1 15rem; display: flex; flex-direction: column; gap: .75rem; background: var(--_stub); border-radius: var(--_radius); position: relative; }
+@container (min-width: 40rem) {
+  .gos-body { -webkit-mask: radial-gradient(circle var(--_notch) at 100% 0, #0000 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--_notch) at 100% 100%, #0000 98%, #000) 0 100% / 100% 51% no-repeat; }
+  .gos-stub { -webkit-mask: radial-gradient(circle var(--_notch) at 0 0, #0000 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--_notch) at 0 100%, #0000 98%, #000) 0 100% / 100% 51% no-repeat; }
+  .gos-stub::before { content: ""; position: absolute; inset: 14px auto 14px -1px; border-left: 2px dashed var(--_line); }
+}
+.gos-root [data-brand] { color: var(--_muted); font-size: .875rem; margin-bottom: .25rem; }
+.gos-title { margin: 0 0 1rem; font-size: 1.1875rem; line-height: 1.3; font-weight: 650; text-wrap: balance; }
+.gos-details { margin: 0; display: grid; gap: .625rem; }
+.gos-details > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0 1rem; }
+.gos-details dt { color: var(--_muted); font-size: .875rem; }
+.gos-details dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.gos-details small, .gos-grant small { display: block; color: var(--_muted); font-size: .8125rem; }
+.gos-root code, .gos-root pre, .gos-grant code { font-family: var(--gos-mono, ui-monospace, monospace); font-size: .875em; }
+.gos-root[data-risk="HIGH"] [data-risk-label], .gos-root[data-risk="CRITICAL"] [data-risk-label] { color: var(--_warn); font-weight: 600; }
+.gos-root[data-risk="CRITICAL"] [data-risk-label] { color: var(--_danger); }
+.gos-root details { margin-top: 1rem; }
+.gos-root summary { cursor: pointer; color: var(--_accent); font-size: .875rem; width: fit-content; }
+.gos-root pre { margin: .5rem 0 0; padding: .75rem; max-height: 14rem; overflow: auto; background: var(--_stub); border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.gos-scopes { border: 0; margin: 0; padding: 0; display: grid; gap: .125rem; }
+.gos-scopes legend { padding: 0; margin-bottom: .25rem; font-weight: 600; font-size: .9375rem; }
+.gos-scopes label { display: flex; align-items: center; gap: .5rem; min-height: 2rem; cursor: pointer; }
+.gos-scopes input { accent-color: var(--_accent); width: 1rem; height: 1rem; margin: 0; }
+.gos-stub p { margin: 0; font-size: .8125rem; color: var(--_muted); }
+.gos-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; }
+.gos-approve, .gos-deny { font: inherit; font-weight: 600; font-size: .9375rem; min-height: 2.75rem; padding: .5rem 1rem; border-radius: 7px; border: 1px solid var(--_line); cursor: pointer; }
+.gos-approve { flex: 1 1 auto; background: var(--_accent); border-color: var(--_accent); color: var(--_on-accent); }
+.gos-deny { background: var(--_paper); color: var(--_ink); }
+.gos-deny:hover { border-color: var(--_danger); color: var(--_danger); }
+.gos-approve:hover { filter: brightness(1.1); }
+.gos-approve:disabled, .gos-deny:disabled { opacity: .55; cursor: progress; }
+.gos-root :focus-visible, .gos-grant :focus-visible { outline: 2px solid var(--_accent); outline-offset: 2px; }
+.gos-stub .gos-status:empty { display: none; }
+.gos-stub .gos-status { font-size: 1rem; font-weight: 600; color: var(--_ink); }
+.gos-root[data-status="failed"] .gos-status, .gos-root[data-status="denied"] .gos-status { color: var(--_danger); }
+.gos-grant { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .75rem 0; }
+@container (max-width: 26rem) { .gos-details > div { grid-template-columns: 1fr; } }
+@media (forced-colors: active) { .gos-body, .gos-stub { border: 1px solid; } }

@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource-variable/spline-sans-mono";
+@import "@governance-os/react-consent-ui/styles.css";
+
+/* Safety paper, blue-black ink, carbon-copy indigo. Status colours are never used for anything else. */
+:root {
+  color-scheme: light dark;
+  --desk: light-dark(#e9edf6, #111726); --paper: light-dark(#ffffff, #1a2132); --stub: light-dark(#f2f4fb, #212a40); --line: light-dark(#d2d9e8, #323c56);
+  --ink: light-dark(#172033, #e6eaf3); --muted: light-dark(#566078, #a0abc2); --carbon: light-dark(#3a3fb0, #a9b1ff); --on-carbon: light-dark(#ffffff, #14182b);
+  --ok: light-dark(#126b4a, #6fd3a8); --wait: light-dark(#8a5200, #f2bd66); --bad: light-dark(#ab1f35, #ff9aa6);
+  --gos-ink: var(--ink); --gos-muted: var(--muted); --gos-paper: var(--paper); --gos-stub: var(--stub); --gos-line: var(--line); --gos-accent: var(--carbon);
+  --gos-on-accent: var(--on-carbon); --gos-danger: var(--bad); --gos-warn: var(--wait); --gos-mono: "Spline Sans Mono Variable", ui-monospace, monospace; --gos-color-scheme: inherit;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@theme inline {
+  --color-desk: var(--desk); --color-paper: var(--paper); --color-stub: var(--stub); --color-line: var(--line); --color-ink: var(--ink); --color-muted: var(--muted);
+  --color-carbon: var(--carbon); --color-on-carbon: var(--on-carbon); --color-ok: var(--ok); --color-wait: var(--wait); --color-bad: var(--bad);
+  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif; --font-mono: "Spline Sans Mono Variable", ui-monospace, monospace;
+}
+@layer base {
+  body { background: var(--desk); color: var(--ink); font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  h1 { font-size: 1.75rem; line-height: 1.2; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; }
+  h2 { font-size: 1.125rem; line-height: 1.35; font-weight: 650; }
+  code, pre { font-family: var(--font-mono); font-size: .875em; }
+  :focus-visible { outline: 2px solid var(--carbon); outline-offset: 2px; }
+  button { cursor: pointer; } button:disabled { cursor: not-allowed; opacity: .55; }
+  ::selection { background: var(--carbon); color: var(--on-carbon); }
+}
+@layer components {
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: .375rem .875rem; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); font-weight: 600; font-size: .9375rem; white-space: nowrap; }
+  .btn:hover:not(:disabled) { border-color: var(--carbon); color: var(--carbon); }
+  .btn-main { background: var(--carbon); border-color: var(--carbon); color: var(--on-carbon); }
+  .btn-main:hover:not(:disabled) { color: var(--on-carbon); filter: brightness(1.1); }
+  .btn-bad:hover:not(:disabled) { border-color: var(--bad); color: var(--bad); }
+  .field { width: 100%; min-height: 2.5rem; padding: .375rem .625rem; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); color: var(--ink); }
+  .sheet { background: var(--paper); border-radius: 10px; box-shadow: 0 0 0 1px var(--line); }
+  .link { color: var(--carbon); font-weight: 550; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .link:hover { text-decoration-thickness: 2px; }
+  /* The perforation used on permits, receipts and the ledger strip. */
+  .perforated { border-top: 2px dashed var(--line); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
