@@ -1,0 +1,54 @@
+{
+  "node": "v22.16.0",
+  "machine": "darwin arm64",
+  "results": {
+    "import and start": {
+      "n": 10,
+      "p50_ms": 147.518,
+      "p95_ms": 178.249,
+      "max_ms": 197.007,
+      "budget_ms": 800,
+      "within_budget": true
+    },
+    "policy evaluation, 100 rules": {
+      "n": 2000,
+      "p50_ms": 0.141,
+      "p95_ms": 0.345,
+      "max_ms": 2.114,
+      "budget_ms": 2,
+      "within_budget": true
+    },
+    "allowed call, both modules, on disk": {
+      "n": 300,
+      "p50_ms": 1.157,
+      "p95_ms": 6.862,
+      "max_ms": 19.864,
+      "budget_ms": 25,
+      "within_budget": true
+    },
+    "allowed call, consent only, on disk": {
+      "n": 300,
+      "p50_ms": 1.205,
+      "p95_ms": 3.771,
+      "max_ms": 9.844,
+      "budget_ms": 20,
+      "within_budget": true
+    },
+    "request, approve and run": {
+      "n": 200,
+      "p50_ms": 1.675,
+      "p95_ms": 4.797,
+      "max_ms": 9.52,
+      "budget_ms": 50,
+      "within_budget": true
+    },
+    "receipt: 20 claims, 10 sources of 5 kB": {
+      "n": 20,
+      "p50_ms": 41.603,
+      "p95_ms": 63.454,
+      "max_ms": 71.857,
+      "budget_ms": 400,
+      "within_budget": true
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "python": "3.9.6",
+  "machine": "Darwin arm64",
+  "memory_growth_kib": 31,
+  "results": {
+    "import and start": {
+      "n": 10,
+      "p50_ms": 272.902,
+      "p95_ms": 277.683,
+      "max_ms": 282.746,
+      "budget_ms": 1500,
+      "within_budget": true
+    },
+    "policy evaluation, 100 rules": {
+      "n": 2000,
+      "p50_ms": 0.275,
+      "p95_ms": 0.331,
+      "max_ms": 0.679,
+      "budget_ms": 2,
+      "within_budget": true
+    },
+    "allowed call, both modules, on disk": {
+      "n": 300,
+      "p50_ms": 2.103,
+      "p95_ms": 4.313,
+      "max_ms": 9.827,
+      "budget_ms": 25,
+      "within_budget": true
+    },
+    "allowed call, consent only, on disk": {
+      "n": 300,
+      "p50_ms": 1.724,
+      "p95_ms": 3.297,
+      "max_ms": 8.376,
+      "budget_ms": 20,
+      "within_budget": true
+    },
+    "one audit event, on disk": {
+      "n": 1000,
+      "p50_ms": 0.124,
+      "p95_ms": 0.277,
+      "max_ms": 10.492,
+      "budget_ms": 5,
+      "within_budget": true
+    },
+    "request, approve and run": {
+      "n": 200,
+      "p50_ms": 2.925,
+      "p95_ms": 11.876,
+      "max_ms": 36.859,
+      "budget_ms": 50,
+      "within_budget": true
+    },
+    "receipt: 20 claims, 10 sources of 5 kB": {
+      "n": 20,
+      "p50_ms": 237.065,
+      "p95_ms": 339.958,
+      "max_ms": 340.908,
+      "budget_ms": 400,
+      "within_budget": true
+    }
+  }
+}
