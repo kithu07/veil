@@ -1,0 +1,20 @@
+{
+  "name": "@governance-os/core",
+  "version": "0.1.0",
+  "description": "Consent enforcement and evidence receipts for AI agents. Local-first, framework-independent.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "prepack": "npm run build"
+  },
+  "dependencies": { "zod": "^4.1.0" },
+  "devDependencies": { "@types/node": "^22.15.0", "typescript": "^5.8.0", "vitest": "^5.1.2" }
+}
