@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "governance-os"
+version = "0.1.0"
+description = "Consent enforcement and evidence receipts for AI agents. Local-first, framework-independent."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+dependencies = ["pydantic>=2.5,<3"]
+classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Typing :: Typed"]
+
+[project.optional-dependencies]
+server = ["fastapi>=0.110", "uvicorn>=0.23"]
+signing = ["cryptography>=42"]
+otel = ["opentelemetry-api>=1.20"]
+dev = ["pytest>=8", "httpx>=0.27", "opentelemetry-sdk>=1.20"]
+
+[project.scripts]
+governance-os = "governance_os.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/governance_os"]
+artifacts = ["src/governance_os/dashboard_static/**"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

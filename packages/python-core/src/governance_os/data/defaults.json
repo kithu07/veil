@@ -1,0 +1,36 @@
+{
+  "stopwords": ["a","an","the","and","or","but","if","of","to","in","on","at","by","for","with","from","as","is","are","was","were","be","been","being","has","have","had","do","does","did","will","would","can","could","should","may","might","shall","it","its","this","that","these","those","there","their","they","he","she","his","her","we","our","you","your","i","my","about","approximately","around","roughly","nearly","almost","over","under","than","then","so","such","also","more","most","very","which","who","whom","what","when","where","while","into","out","up","down","s","according","per"],
+  "abbreviations": ["mr","mrs","ms","dr","prof","sr","jr","st","vs","etc","e.g","i.e","inc","ltd","co","corp","no","fig","approx","u.s","u.k","jan","feb","mar","apr","jun","jul","aug","sep","sept","oct","nov","dec"],
+  "negations": ["not","no","never","none","neither","nor","without","cannot","isnt","arent","wasnt","werent","doesnt","dont","didnt","wont","cant","couldnt","hasnt","havent","hadnt","wouldnt","shouldnt"],
+  "antonyms": [["increase","decrease"],["rise","fall"],["grow","shrink"],["higher","lower"],["increase","fall"],["increase","decline"],["rise","decline"],["grow","decline"],["rise","decrease"],["grow","decrease"],["gain","lose"],["accept","reject"],["approve","reject"],["safe","unsafe"],["legal","illegal"],["success","failure"],["open","close"],["win","lose"]],
+  "irregular_stems": {"rose":"rise","risen":"rise","fell":"fall","fallen":"fall","grew":"grow","grown":"grow","shrank":"shrink","shrunk":"shrink","lost":"lose","won":"win","countries":"country","cities":"city","companies":"company","policies":"policy","studies":"study"},
+  "opinion_markers": ["i think","i believe","i feel","in my opinion","in my view","arguably","hopefully","seems like","the best","the worst","beautiful","amazing","should consider","i recommend","we recommend","i would suggest"],
+  "non_claim_prefixes": ["here is","here are","here's","let me","sure","certainly","please","thank","i will","i'll","i can","i have","hello","hi ","note:","summary:","sources:","references:","in this report","this report","below"],
+  "multipliers": {"hundred":100,"thousand":1000,"million":1000000,"billion":1000000000,"trillion":1000000000000,"lakh":100000,"crore":10000000},
+  "risk": [
+    {"pattern":"*.pay","level":"critical"},{"pattern":"payment*","level":"critical"},{"pattern":"*.transfer","level":"critical"},{"pattern":"*.purchase","level":"critical"},
+    {"pattern":"*delete*","level":"critical"},{"pattern":"*remove*","level":"critical"},{"pattern":"*drop*","level":"critical"},{"pattern":"*execute*","level":"critical"},{"pattern":"*shell*","level":"critical"},
+    {"pattern":"*send*","level":"high"},{"pattern":"*write*","level":"high"},{"pattern":"*modify*","level":"high"},{"pattern":"*update*","level":"high"},{"pattern":"*create*","level":"high"},{"pattern":"*post*","level":"high"},{"pattern":"*publish*","level":"high"},{"pattern":"*upload*","level":"high"},
+    {"pattern":"web.*","level":"low"},{"pattern":"*search*","level":"low"},
+    {"pattern":"*read*","level":"medium"},{"pattern":"*get*","level":"medium"},{"pattern":"*list*","level":"medium"}
+  ],
+  "risk_default": "high",
+  "redaction_keys": "(?:pass(?:word|wd|phrase)?|secret|token|api[_-]?key|apikey|authorization|auth|cookie|credential|private[_-]?key|ssn|card[_-]?number|cvv)",
+  "redaction_patterns": [
+    "-----BEGIN [A-Z ]*PRIVATE KEY-----[\\s\\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)",
+    "\\beyJ[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]*",
+    "\\b(?:sk|pk|rk|ghp|gho|ghs|xoxb|xoxp|glpat|gos1)[-_.][A-Za-z0-9_.\\-]{12,}",
+    "\\bAKIA[0-9A-Z]{16}\\b",
+    "\\b[Bb]earer\\s+[A-Za-z0-9._~+/\\-]{8,}=*",
+    "\\b[Bb]asic\\s+[A-Za-z0-9+/]{12,}=*",
+    "\\b\\d{3}-\\d{2}-\\d{4}\\b",
+    "(?<![\\d.])(?:\\d[ -]?){15}\\d(?!\\d|\\.\\d)"
+  ],
+  "limitations": [
+    "A retrieved source can itself be incorrect or outdated.",
+    "Claim extraction is heuristic and may miss or mis-split statements.",
+    "Support is assessed by text overlap, not by understanding; relevance assessments can be wrong.",
+    "A tool result may not reflect the underlying real-world state.",
+    "Provenance establishes traceability, not truth. The receipt hash detects changes to the receipt; it does not show its contents are correct."
+  ]
+}
