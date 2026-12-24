@@ -1,0 +1,1 @@
+{ "id": "mcp-files", "default": "deny", "permissions": { "files.read_file": "allow", "files.delete_file": "deny" } }
